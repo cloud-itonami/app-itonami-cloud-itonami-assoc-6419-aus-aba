@@ -1,0 +1,103 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-6419-aus-aba
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.abaindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-6419-aus-aba")
+  (:iri-base "https://itonami.cloud/ns/aba-industry-rule-catalog#")
+
+  (class :aba-industry-rule-catalog/IndustryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:aba-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :aba-industry-rule-catalog/ruleId)
+    (:required [:aba-industry-rule-catalog/ruleId :aba-industry-rule-catalog/ruleCode :aba-industry-rule-catalog/ruleTitle :aba-industry-rule-catalog/ruleCategory :aba-industry-rule-catalog/effectiveDate :aba-industry-rule-catalog/revisionCount :aba-industry-rule-catalog/isActive :aba-industry-rule-catalog/factId :aba-industry-rule-catalog/ledgerEntryId])
+    (:invariant "A rule must have at least one published revision before it can be asserted as compliance-relevant.")
+    (:meaning "Establishes the authoritative source for industry rule content and governs publication lifecycle."))
+
+  (class :aba-industry-rule-catalog/ComplianceFact
+    (:extends [:kotoba/Resource])
+    (:implements [:aba-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :aba-industry-rule-catalog/factId)
+    (:required [:aba-industry-rule-catalog/factId :aba-industry-rule-catalog/assertionStatus :aba-industry-rule-catalog/evidenceHash :aba-industry-rule-catalog/verificationTimestamp :aba-industry-rule-catalog/confidenceScore :aba-industry-rule-catalog/isDisputed :aba-industry-rule-catalog/institutionId])
+    (:invariant "An assertion cannot be verified unless its evidenceHash is non-empty and its confidenceScore is between 0.0 and 1.0.")
+    (:meaning "Encapsulates the fact that a member institution claims adherence to a specific rule."))
+
+  (class :aba-industry-rule-catalog/MemberInstitution
+    (:extends [:kotoba/Resource])
+    (:implements [:aba-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :aba-industry-rule-catalog/institutionId)
+    (:required [:aba-industry-rule-catalog/institutionId :aba-industry-rule-catalog/institutionName :aba-industry-rule-catalog/abnNumber :aba-industry-rule-catalog/membershipTier :aba-industry-rule-catalog/joinedDate :aba-industry-rule-catalog/isActiveMember])
+    (:invariant "An institution with isActiveMember set to false must not have any compliance facts in asserted status.")
+    (:meaning "Tracks the current standing of a financial institution within the association."))
+
+  (class :aba-industry-rule-catalog/RuleRevision
+    (:extends [:kotoba/Resource])
+    (:implements [:aba-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :aba-industry-rule-catalog/revisionId)
+    (:required [:aba-industry-rule-catalog/revisionId :aba-industry-rule-catalog/revisionNumber :aba-industry-rule-catalog/changeSummary :aba-industry-rule-catalog/publishedDate :aba-industry-rule-catalog/isSuperseded :aba-industry-rule-catalog/ruleId])
+    (:invariant "Every ledger entry must contain a valid entryHash; no existing entry may be modified after creation.")
+    (:meaning "Ensures that audit ledger entries are append-only and tamper-evident."))
+
+  (class :aba-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:aba-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :aba-industry-rule-catalog/ledgerEntryId)
+    (:required [:aba-industry-rule-catalog/ledgerEntryId :aba-industry-rule-catalog/actionType :aba-industry-rule-catalog/actorId :aba-industry-rule-catalog/occurredAt :aba-industry-rule-catalog/entryHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable entry in the association compliance audit ledger recording governance actions."))
+
+  (relation :aba-industry-rule-catalog/ruleHasRevision
+    (:from :aba-industry-rule-catalog/IndustryRule)
+    (:to :aba-industry-rule-catalog/RuleRevision)
+    (:foreign-key :aba-industry-rule-catalog/ruleId))
+
+  (relation :aba-industry-rule-catalog/ruleAssertedByInstitution
+    (:from :aba-industry-rule-catalog/MemberInstitution)
+    (:to :aba-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :aba-industry-rule-catalog/institutionId))
+
+  (relation :aba-industry-rule-catalog/complianceFactCoversRule
+    (:from :aba-industry-rule-catalog/ComplianceFact)
+    (:to :aba-industry-rule-catalog/IndustryRule)
+    (:foreign-key :aba-industry-rule-catalog/factId))
+
+  (relation :aba-industry-rule-catalog/ledgerEntryRecordsAction
+    (:from :aba-industry-rule-catalog/AuditLedgerEntry)
+    (:to :aba-industry-rule-catalog/IndustryRule)
+    (:foreign-key :aba-industry-rule-catalog/ledgerEntryId))
+
+  (action :aba-industry-rule-catalog/publish-industry-rule
+    (:target :aba-industry-rule-catalog/IndustryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new industry rule into the ABA rule catalog and creates an initial audit ledger entry."))
+
+  (action :aba-industry-rule-catalog/assert-compliance-fact
+    (:target :aba-industry-rule-catalog/ComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a member institution's assertion of compliance against a specific industry rule."))
+
+  (action :aba-industry-rule-catalog/verify-compliance-fact
+    (:target :aba-industry-rule-catalog/ComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance fact as verified after evidence review, updating the confidence score."))
+
+  (action :aba-industry-rule-catalog/revise-industry-rule
+    (:target :aba-industry-rule-catalog/IndustryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new revision of an existing industry rule and increments the revision count."))
+
+  (action :aba-industry-rule-catalog/suspend-member-institution
+    (:target :aba-industry-rule-catalog/MemberInstitution)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a member institution's active status to false, triggering a governance review."))
+
+)

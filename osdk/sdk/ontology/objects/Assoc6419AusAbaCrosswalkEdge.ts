@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
+import type { Assoc6419AusAbaConceptNode } from './Assoc6419AusAbaConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RuleRevision {
+export namespace Assoc6419AusAbaCrosswalkEdge {
   export type PropertyKeys =
-    | 'changeSummary'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSuperseded'
-    | 'publishedDate'
-    | 'revisionId'
-    | 'revisionNumber'
-    | 'ruleId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentRule: $SingleLinkAccessor<IndustryRule>;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc6419AusAbaConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChangeSummary'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly changeSummary: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace RuleRevision {
     /**
      *   property status: active
      *
-     *   display name: 'IsSuperseded'
+     *   display name: 'MappingRelation'
      */
-    readonly isSuperseded: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publishedDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevisionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly revisionId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevisionNumber'
+     *   display name: 'TargetConceptCode'
      */
-    readonly revisionNumber: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace RuleRevision {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RuleRevision, RuleRevision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc6419AusAbaCrosswalkEdge, Assoc6419AusAbaCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RuleRevision.Props = keyof RuleRevision.Props,
-  > = $Osdk.Instance<RuleRevision, OPTIONS, K>;
+    K extends keyof Assoc6419AusAbaCrosswalkEdge.Props = keyof Assoc6419AusAbaCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc6419AusAbaCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RuleRevision.Props = keyof RuleRevision.Props,
+    K extends keyof Assoc6419AusAbaCrosswalkEdge.Props = keyof Assoc6419AusAbaCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RuleRevision extends $ObjectTypeDefinition {
+export interface Assoc6419AusAbaCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RuleRevision';
-  primaryKeyApiName: 'revisionId';
+  apiName: 'Assoc6419AusAbaCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RuleRevision.ObjectSet;
-    props: RuleRevision.Props;
-    linksType: RuleRevision.Links;
-    strictProps: RuleRevision.StrictProps;
-    requiredProps: 'revisionId';
-    apiName: 'RuleRevision';
-    description: 'A specific revision or amendment to an industry rule, tracked in the audit ledger.';
-    displayName: 'Rule Revision';
+    objectSet: Assoc6419AusAbaCrosswalkEdge.ObjectSet;
+    props: Assoc6419AusAbaCrosswalkEdge.Props;
+    linksType: Assoc6419AusAbaCrosswalkEdge.Links;
+    strictProps: Assoc6419AusAbaCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc6419AusAbaCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-6419-AUS-ABA concepts to external registries.';
+    displayName: 'ASSOC-6419-AUS-ABA Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,42 @@ export interface RuleRevision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentRule: $ObjectMetadata.Link<IndustryRule, false>;
+      sourceConcept: $ObjectMetadata.Link<Assoc6419AusAbaConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'revisionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChangeSummary'
+       *   display name: 'CanonicalTargetId'
        */
-      changeSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface RuleRevision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSuperseded'
+       *   display name: 'MappingRelation'
        */
-      isSuperseded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedDate'
+       *   display name: 'OntologyVerificationState'
        */
-      publishedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      revisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionNumber'
+       *   display name: 'TargetConceptCode'
        */
-      revisionNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'TargetSchemeCode'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,23 @@ export interface RuleRevision extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RuleRevision';
+    rid: 'ri.Assoc6419AusAbaCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'revisionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RuleRevision = {
+export const Assoc6419AusAbaCrosswalkEdge = {
   type: 'object',
-  apiName: 'RuleRevision',
+  apiName: 'Assoc6419AusAbaCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'revisionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RuleRevision',
+    rid: 'ri.Assoc6419AusAbaCrosswalkEdge',
   },
-} satisfies RuleRevision & { internalDoNotUseMetadata: { rid: string } } as RuleRevision;
+} satisfies Assoc6419AusAbaCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc6419AusAbaCrosswalkEdge;

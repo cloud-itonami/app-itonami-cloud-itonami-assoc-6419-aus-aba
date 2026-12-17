@@ -1,16 +1,17 @@
-export {
-  assertComplianceFact,
-  publishIndustryRule,
-  reviseIndustryRule,
-  suspendMemberInstitution,
-  verifyComplianceFact,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
-export { AuditLedgerEntry, ComplianceFact, IndustryRule, MemberInstitution, RuleRevision } from './ontology/objects.js';
+export {
+  Assoc6419AusAbaConceptNode,
+  Assoc6419AusAbaCrosswalkEdge,
+  Assoc6419AusAbaReceipt,
+  Assoc6419AusAbaSchemeEntry,
+  RepositoryAnchor,
+  BunruiTaikeiScheme,
+} from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
 export * as $Queries from './ontology/queries.js';

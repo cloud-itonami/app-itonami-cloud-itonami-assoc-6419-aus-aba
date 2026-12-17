@@ -8,11 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace suspendMemberInstitution {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    abnNumber: {
-      displayName: 'AbnNumber';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -41,34 +59,34 @@ export namespace suspendMemberInstitution {
       nullable: false;
       type: 'string';
     };
-    institutionId: {
-      displayName: 'InstitutionId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    institutionName: {
-      displayName: 'InstitutionName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isActiveMember: {
-      displayName: 'IsActiveMember';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    joinedDate: {
-      displayName: 'JoinedDate';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    membershipTier: {
-      displayName: 'MembershipTier';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +104,16 @@ export namespace suspendMemberInstitution {
   };
 
   /**
-   * Sets a member institution's active status to false, triggering a governance review.
+   * Deterministically register a ASSOC-6419-AUS-ABA concept node from the official codebook.
    */
   export interface Params {
-    readonly abnNumber: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +123,15 @@ export namespace suspendMemberInstitution {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly institutionId: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly institutionName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isActiveMember?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly joinedDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly membershipTier: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +141,71 @@ export namespace suspendMemberInstitution {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets a member institution's active status to false, triggering a governance review.
+     * Deterministically register a ASSOC-6419-AUS-ABA concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: suspendMemberInstitution.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<suspendMemberInstitution.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Sets a member institution's active status to false, triggering a governance review.
+ * Deterministically register a ASSOC-6419-AUS-ABA concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} abnNumber
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} institutionId
- * @param {ActionParam.PrimitiveType<"string">} institutionName
- * @param {ActionParam.PrimitiveType<"boolean">} [isActiveMember]
- * @param {ActionParam.PrimitiveType<"timestamp">} [joinedDate]
- * @param {ActionParam.PrimitiveType<"string">} membershipTier
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface suspendMemberInstitution extends ActionDefinition<suspendMemberInstitution.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'suspendMemberInstitution';
-    description: "Sets a member institution's active status to false, triggering a governance review.";
-    displayName: 'Suspend Member Institution';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ASSOC-6419-AUS-ABA concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      MemberInstitution: {
+      Assoc6419AusAbaConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: suspendMemberInstitution.ParamsDefinition;
-    rid: 'ri.action.suspend-member-institution';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'suspend-member-institution';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: suspendMemberInstitution.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'suspendMemberInstitution';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'suspend-member-institution';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const suspendMemberInstitution: suspendMemberInstitution = {
-  apiName: 'suspendMemberInstitution',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'suspend-member-institution',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ComplianceFact } from './ComplianceFact.js';
+import type { Assoc6419AusAbaSchemeEntry } from './Assoc6419AusAbaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MemberInstitution {
+export namespace Assoc6419AusAbaReceipt {
   export type PropertyKeys =
-    | 'abnNumber'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'institutionId'
-    | 'institutionName'
-    | 'isActiveMember'
-    | 'joinedDate'
-    | 'membershipTier'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly complianceFacts: ComplianceFact.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc6419AusAbaSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AbnNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly abnNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +70,39 @@ export namespace MemberInstitution {
     /**
      *   property status: active
      *
-     *   display name: 'InstitutionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly institutionId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InstitutionName'
+     *   display name: 'ReceiptId'
      */
-    readonly institutionName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IsActiveMember'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isActiveMember: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JoinedDate'
+     *   display name: 'RootCid'
      */
-    readonly joinedDate: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MembershipTier'
+     *   display name: 'SchemeEntryId'
      */
-    readonly membershipTier: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace MemberInstitution {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MemberInstitution, MemberInstitution.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc6419AusAbaReceipt, Assoc6419AusAbaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberInstitution.Props = keyof MemberInstitution.Props,
-  > = $Osdk.Instance<MemberInstitution, OPTIONS, K>;
+    K extends keyof Assoc6419AusAbaReceipt.Props = keyof Assoc6419AusAbaReceipt.Props,
+  > = $Osdk.Instance<Assoc6419AusAbaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberInstitution.Props = keyof MemberInstitution.Props,
+    K extends keyof Assoc6419AusAbaReceipt.Props = keyof Assoc6419AusAbaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MemberInstitution extends $ObjectTypeDefinition {
+export interface Assoc6419AusAbaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MemberInstitution';
-  primaryKeyApiName: 'institutionId';
+  apiName: 'Assoc6419AusAbaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MemberInstitution.ObjectSet;
-    props: MemberInstitution.Props;
-    linksType: MemberInstitution.Links;
-    strictProps: MemberInstitution.StrictProps;
-    requiredProps: 'institutionId';
-    apiName: 'MemberInstitution';
-    description: 'A financial institution that is a member of the Australian Banking Association.';
-    displayName: 'Member Institution';
+    objectSet: Assoc6419AusAbaReceipt.ObjectSet;
+    props: Assoc6419AusAbaReceipt.Props;
+    linksType: Assoc6419AusAbaReceipt.Links;
+    strictProps: Assoc6419AusAbaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc6419AusAbaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-6419-AUS-ABA.';
+    displayName: 'ASSOC-6419-AUS-ABA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface MemberInstitution extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      complianceFacts: $ObjectMetadata.Link<ComplianceFact, true>;
+      schemeEntry: $ObjectMetadata.Link<Assoc6419AusAbaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'institutionId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AbnNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      abnNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +205,39 @@ export interface MemberInstitution extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstitutionId'
+       *   display name: 'OntologyVerificationState'
        */
-      institutionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InstitutionName'
+       *   display name: 'ReceiptId'
        */
-      institutionName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsActiveMember'
+       *   display name: 'RepositoryAnchorId'
        */
-      isActiveMember: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JoinedDate'
+       *   display name: 'RootCid'
        */
-      joinedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MembershipTier'
+       *   display name: 'SchemeEntryId'
        */
-      membershipTier: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface MemberInstitution extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MemberInstitution';
+    rid: 'ri.Assoc6419AusAbaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'institutionId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MemberInstitution = {
+export const Assoc6419AusAbaReceipt = {
   type: 'object',
-  apiName: 'MemberInstitution',
+  apiName: 'Assoc6419AusAbaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'institutionId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MemberInstitution',
+    rid: 'ri.Assoc6419AusAbaReceipt',
   },
-} satisfies MemberInstitution & { internalDoNotUseMetadata: { rid: string } } as MemberInstitution;
+} satisfies Assoc6419AusAbaReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc6419AusAbaReceipt;
